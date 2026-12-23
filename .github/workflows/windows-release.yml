@@ -34,4 +34,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create '${{ github.ref_name }}' dist/EmiliaBridgeSetup.exe dist/SHA256SUMS.txt --title 'Emilia Bridge Windows alpha' --prerelease --notes 'Unofficial local helper. Read README and limitations before installing. Installer runs a dependency health smoke test; interactive Windows demos still need owner-led testing.'
+          gh release view '${{ github.ref_name }}' *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload '${{ github.ref_name }}' dist/EmiliaBridgeSetup.exe dist/SHA256SUMS.txt
+          } else {
+            gh release create '${{ github.ref_name }}' dist/EmiliaBridgeSetup.exe dist/SHA256SUMS.txt --title 'Emilia Bridge Windows alpha' --prerelease --notes 'Unofficial local helper. Read README and limitations before installing.'
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Release upload failed' }
