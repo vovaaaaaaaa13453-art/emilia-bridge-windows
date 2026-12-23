@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+output/
+*.dpapi
+*.env
+*.token
+*.log
+*.wav
+*.png
+build/
+dist/
+build-payload/
+*.spec
