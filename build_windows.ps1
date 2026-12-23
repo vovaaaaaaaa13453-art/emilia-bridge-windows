@@ -24,6 +24,8 @@ Copy-Item bridge.py,safe_windows.py,audio_router.py,README.md,requirements.txt,L
 Copy-Item Start-portable.cmd (Join-Path $payload 'Start.cmd')
 & (Join-Path $pythonDir 'python.exe') (Join-Path $payload 'bridge.py') doctor
 if ($LASTEXITCODE) { throw 'Portable doctor failed' }
+& (Join-Path $pythonDir 'python.exe') -c "import site; site.addsitedir(r'$packages'); import win32gui, win32com.client, pywinauto, windows_capture, pyaudiowpatch, pycaw.pycaw, playwright.sync_api; print('Portable imports OK')"
+if ($LASTEXITCODE) { throw 'Portable dependency import smoke test failed' }
 python -c "import pathlib,zipfile; r=pathlib.Path('build-payload/payload'); z=zipfile.ZipFile('build-payload/payload.zip','w',zipfile.ZIP_DEFLATED); [z.write(p,p.relative_to(r).as_posix()) for p in r.rglob('*') if p.is_file()]; z.close()"
 (Get-FileHash (Join-Path $work 'payload.zip') -Algorithm SHA256).Hash.ToLower() | Set-Content -Encoding ascii (Join-Path $work 'payload.sha256')
 python -m pip install --disable-pip-version-check pyinstaller==6.15.0

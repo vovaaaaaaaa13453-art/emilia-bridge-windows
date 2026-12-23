@@ -80,7 +80,7 @@ def calculator_demo():
         if len(matches)==1:break
         time.sleep(.25)
     else:raise RuntimeError('New Calculator window not uniquely identified; close old Calculator before retrying')
-    w=matches[0];h=w.handle;p=win32process.GetWindowThreadProcessId(h)[1];title=w.window_text()
+    h=matches[0].handle;w=desktop.window(handle=h);p=win32process.GetWindowThreadProcessId(h)[1];title=w.window_text()
     for button in ('clearButton','num2Button','plusButton','num3Button','equalButton'):
         exact_window(h,p,title);control=w.child_window(auto_id=button,control_type='Button').wrapper_object();control.invoke()
     result=w.child_window(auto_id='CalculatorResults').wrapper_object().window_text()

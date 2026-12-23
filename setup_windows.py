@@ -4,7 +4,7 @@ No services, networking, elevated permissions or automatic startup.
 from pathlib import Path
 import argparse,hashlib,json,os,shutil,sys,tempfile,zipfile,subprocess
 
-VERSION='0.1.0-alpha.1'
+VERSION='0.1.0-alpha.2'
 def safe_member(root,name):
     p=Path(name)
     if p.is_absolute() or '..' in p.parts or '\\' in name or ':' in name:raise ValueError('Unsafe archive path')

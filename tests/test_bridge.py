@@ -11,3 +11,12 @@ class BridgeTests(unittest.TestCase):
         if sys.platform!='win32':
             with self.assertRaises(RuntimeError):bridge.windows_only()
 if __name__=='__main__':unittest.main()
+
+class InstallerTests(unittest.TestCase):
+    def test_reject_escape(self):
+        import setup_windows
+        with self.assertRaises(ValueError):setup_windows.safe_member(Path('/tmp/test-root'),'../escape')
+    def test_accept_relative_path(self):
+        import setup_windows
+        root=Path('/tmp/test-root')
+        self.assertEqual(setup_windows.safe_member(root,'python/python.exe'),root.resolve()/'python/python.exe')
